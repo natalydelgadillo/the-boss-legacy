@@ -27,7 +27,7 @@ body{margin:0;background:var(--white);color:var(--ink);font-family:Archivo,syste
 a{color:inherit}
 img{max-width:100%}
 :focus-visible{outline:3px solid var(--burgundy);outline-offset:3px}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
 h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;margin:0;line-height:1.08;font-weight:640;letter-spacing:-.01em}
 h2{font-size:clamp(2.1rem,4.8vw,3.4rem);color:var(--ink)}
 h2 .accent{font-style:italic;color:var(--burgundy)}
@@ -48,7 +48,7 @@ section[id],article[id]{scroll-margin-top:84px}
 
 /* ---------- Top bar (blanca) ---------- */
 .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.topnav{width:min(1200px,100%);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px clamp(20px,4vw,44px)}
+.topnav{width:min(1100px,100%);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px clamp(20px,4vw,32px)}
 .top-brand{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:800;font-size:1.05rem;letter-spacing:.14em;text-decoration:none;color:var(--burgundy);white-space:nowrap}
 .top-brand span{font-family:Archivo,sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.32em;color:var(--muted);margin-left:12px}
 .top-links{display:flex;align-items:center;gap:clamp(18px,3vw,36px)}
@@ -89,11 +89,11 @@ section[id],article[id]{scroll-margin-top:84px}
   .hero .cta-row .btn{flex:1 1 0;min-height:60px;padding:13px 10px;font-size:.98rem}
 }
 
-/* proof strip blanca */
-.proof{background:var(--white);border-bottom:1px solid var(--line)}
-.proof-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:28px 0;text-align:center}
-.proof strong{display:block;font-family:"Bodoni Moda",Didot,Georgia,serif;font-size:clamp(1.7rem,4.4vw,2.6rem);font-weight:800;color:var(--burgundy);line-height:1.1}
-.proof span{font-weight:600;color:var(--muted);font-size:.95rem}
+/* proof strip discreta, después de clienta/emprendedora */
+.proof{background:var(--cream);border-top:1px solid var(--line)}
+.proof-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:22px 0;text-align:center}
+.proof strong{display:block;font-family:"Bodoni Moda",Didot,Georgia,serif;font-size:clamp(1.45rem,3.4vw,2rem);font-weight:800;color:var(--burgundy);line-height:1.1}
+.proof span{font-weight:600;color:var(--muted);font-size:.88rem}
 
 /* ---------- Doors (fondo blanco) ---------- */
 .doors{background:var(--white)}
@@ -279,6 +279,48 @@ footer{background:var(--deep);color:rgba(255,255,255,.75);padding:36px 0 44px;fo
 footer p{margin:0;max-width:86ch}
 footer strong{color:var(--white)}
 
+/* ---------- Escritorio: escala contenida, como zoom out ---------- */
+@media(min-width:920px){
+  html{font-size:15px}
+  section{padding:62px 0}
+  h2{font-size:clamp(2rem,3.6vw,2.75rem)}
+  .lead{font-size:1.03rem;margin-top:12px}
+  .eyebrow{margin-bottom:16px;padding:7px 16px}
+  .btn{min-height:52px;padding:13px 26px;font-size:.96rem}
+  .hero-media{height:min(56svh,540px);min-height:430px}
+  .hero-media img{object-position:50% 30%}
+  .hero-copy{max-width:840px;padding:6px 24px 40px}
+  .hola{font-size:clamp(1.5rem,2.2vw,1.9rem)}
+  .name{font-size:clamp(2.7rem,4.2vw,3.7rem);margin-bottom:12px}
+  .hero-value{font-size:clamp(1.12rem,1.6vw,1.3rem)}
+  .hero-choose{font-size:.84rem;padding:9px 20px;margin:16px 0 14px}
+  .hero .cta-row .btn{flex:0 1 260px}
+  .door-grid{gap:18px;margin-top:34px}
+  .door{padding:30px 28px}
+  .door h3{font-size:clamp(1.7rem,2.8vw,2.1rem)}
+  .cat-list li{padding:10px 2px;font-size:1rem}
+  .pkg-list li{padding:14px 16px}
+  .pkg-list .price{font-size:1.6rem}
+  .big-number{font-size:clamp(3.8rem,9vw,6rem)}
+  .quote{font-size:clamp(1.35rem,2.8vw,1.9rem)}
+  .transform-photos{max-width:860px;margin-top:34px}
+  .glow{max-width:880px;margin-top:40px;padding:36px}
+  .glow h3{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+  .calendar{margin-top:34px}
+  .cal-row{padding:24px 26px}
+  .club-grid{gap:18px;margin-top:34px}
+  .community-figure{max-width:620px;margin-top:38px}
+  .story-grid{gap:44px;margin-top:34px}
+  .facts{margin-top:40px}
+  .fact{padding:22px 20px}
+  .contrast{gap:18px;margin-top:34px}
+  .contrast-card{padding:28px 26px}
+  .elite-price .amount{font-size:clamp(2.9rem,6.5vw,4.4rem)}
+  .step-grid{margin-top:34px}
+  .step{padding:26px 24px}
+  .faq-list{margin-top:48px}
+}
+
 /* ---------- Sticky mobile CTA (blanca; emprender en amarillo, botón principal) ---------- */
 .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 -10px 30px rgba(126,47,22,.12)}
 .sticky-cta .btn{min-height:58px;padding:10px 10px;font-size:.98rem}
@@ -313,13 +355,6 @@ footer strong{color:var(--white)}
         <a class="btn btn-white" href="#clienta">Quiero ser clienta</a>
         <a class="btn btn-butter" href="#emprender">Quiero emprender</a>
       </div>
-    </div>
-  </div>
-  <div class="proof">
-    <div class="wrap proof-row">
-      <div><strong>+800</strong><span>mujeres en mi organización</span></div>
-      <div><strong>40+</strong><span>países de expansión</span></div>
-      <div><strong>US$149</strong><span>para empezar a emprender</span></div>
     </div>
   </div>
 </header>
@@ -361,6 +396,14 @@ footer strong{color:var(--white)}
     </div>
   </div>
 </section>
+
+<div class="proof" aria-label="Cifras de la organización">
+  <div class="wrap proof-row">
+    <div><strong>+800</strong><span>mujeres en mi organización</span></div>
+    <div><strong>40+</strong><span>países de expansión</span></div>
+    <div><strong>US$149</strong><span>para empezar a emprender</span></div>
+  </div>
+</div>
 
 <section class="transform" id="transformacion">
   <div class="wrap">
