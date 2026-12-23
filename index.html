@@ -17,6 +17,9 @@
 :root{
   --vino:#7A0A18;--vino-dark:#570610;--rojo:#AC1826;--rojo-btn:#8E0E1F;
   --burgundy:#8E0E1F;--burgundy-dark:#570610;--deep:#3E040C;
+  /* Burgundy exacto muestreado del fondo de la foto del hero: el hero
+     entero usa este tono uniforme, sin degradado a otro rojo. */
+  --hero-burgundy:#66001A;
   --cream:#FFF8F0;--white:#FFFDFB;--ink:#2B1116;--muted:#71565C;
   --denim:#3D5A73;--denim-dark:#2E465C;--denim-tint:#E9EFF4;--denim-line:#C4D3DF;
   --butter:#8E0E1F;--lavender:#E9EFF4;--line:#EBDBD7;
@@ -52,8 +55,8 @@ section[id],article[id]{scroll-margin-top:84px}
 .btn-outline{background:#fff;color:var(--denim-dark);border-color:var(--denim)}
 .btn-outline:hover{background:var(--denim-tint)}
 .btn-ghost-light{background:transparent;color:var(--white);border-color:rgba(255,255,255,.85)}
-/* Botón emprender: rojo vino con borde blanco (hero rojo y barra móvil) */
-.btn-butter{background:var(--vino);color:#fff;border-color:#fff;box-shadow:0 14px 30px rgba(62,4,12,.35)}
+/* Botón emprender: burgundy con borde blanco (hero burgundy y barra móvil) */
+.btn-butter{background:var(--burgundy);color:#fff;border-color:#fff;box-shadow:0 14px 30px rgba(62,4,12,.35)}
 .btn-butter:hover{background:var(--vino-dark)}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;max-width:100%}
 
@@ -73,11 +76,13 @@ section[id],article[id]{scroll-margin-top:84px}
 .top-links .top-cta:hover{color:var(--white);background:var(--burgundy-dark)}
 @media(max-width:680px){.top-links a:not(.top-cta){display:none}.top-brand{font-size:.92rem}.top-brand span{display:none}}
 
-/* ---------- Hero burgundy editorial, foto grande primero, letra contenida ---------- */
-.hero{position:relative;background:var(--rojo);color:#fff;overflow:hidden}
-.hero-media{position:relative;height:52svh;min-height:380px;max-width:100%}
+/* ---------- Hero todo burgundy uniforme: foto traje blanco brazos
+   cruzados arriba, texto blanco script/serif debajo, sin degradado
+   a un rojo distinto (el fundido inferior va al mismo burgundy). ---------- */
+.hero{position:relative;background:var(--hero-burgundy);color:#fff;overflow:hidden}
+.hero-media{position:relative;height:52svh;min-height:380px;max-width:100%;background:var(--hero-burgundy)}
 .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(172,24,38,0) 58%,rgba(172,24,38,.72) 88%,var(--rojo) 100%)}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(102,0,26,0) 72%,rgba(102,0,26,.8) 92%,var(--hero-burgundy) 100%)}
 .hero-copy{position:relative;text-align:center;padding:2px 20px 42px;width:100%;max-width:920px;margin-inline:auto}
 .hola{font-family:"Pinyon Script",cursive;font-size:clamp(2.5rem,5.5vw,3.5rem);line-height:1.05;margin:0;color:#fff}
 .name{overflow-wrap:break-word;font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(2rem,6vw,4.4rem);line-height:1.06;margin:4px 0 16px;color:var(--white)}
@@ -86,29 +91,24 @@ section[id],article[id]{scroll-margin-top:84px}
 .hero-choose{display:inline-block;max-width:100%;overflow-wrap:break-word;text-align:center;font-weight:700;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;margin:20px 0 16px;color:var(--vino);background:#fff;border:1.5px solid var(--denim);border-radius:999px;padding:10px 22px}
 .hero .cta-row{justify-content:center}
 .hero .cta-row .btn{flex:1 1 220px;max-width:320px}
-@media(min-width:700px) and (max-width:899px){
-  /* Tableta: retrato contenido arriba, texto debajo. */
-  .hero{padding-top:32px}
-  .hero-media{width:min(320px,calc(100% - 40px));height:auto;min-height:0;aspect-ratio:4/5;margin-inline:auto;background:var(--white);border-radius:28px;padding:9px;box-shadow:0 24px 52px rgba(62,4,12,.38)}
-  .hero-media img{position:static;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:20px}
-  .hero-media::after{content:none}
-  .hero-copy{padding:26px 24px 44px}
-}
-@media(min-width:900px){
-  /* Escritorio / laptop: composición editorial equilibrada dentro de un
-     contenedor de 1100px. Texto a la izquierda y retrato contenido a la
-     derecha (~420px de alto), sin línea divisoria, para que nombre,
-     propuesta y botones quepan en la primera pantalla sin scroll. */
-  .hero-inner{width:100%;max-width:920px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"copy media";align-items:center;gap:40px;padding:32px 40px 36px}
-  .hero-media{grid-area:media;justify-self:end;width:280px;max-width:100%;height:350px;min-height:0;background:var(--white);border-radius:28px;padding:9px;box-shadow:0 26px 56px rgba(62,4,12,.38)}
-  .hero-media img{position:static;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:20px}
-  .hero-media::after{content:none}
-  .hero-copy{grid-area:copy;text-align:left;max-width:520px;margin:0;padding:0}
-  .hola{font-size:42px}
-  .name{font-size:44px;line-height:1.05;margin:6px 0 14px}
-  .hero-value{font-size:18px;line-height:1.45;max-width:36ch;margin:0}
+@media(min-width:700px){
+  /* Tableta y escritorio/laptop: misma composición de la captura que en
+     móvil — foto arriba sin marco, fundida en el burgundy uniforme, y
+     texto blanco script/serif debajo, centrado y a escala contenida. */
+  .hero{padding-top:28px}
+  .hero-media{width:min(400px,calc(100% - 40px));height:auto;min-height:0;aspect-ratio:4/5;margin-inline:auto}
+  .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  /* Fundido de los cuatro bordes al mismo burgundy del fondo. */
+  .hero-media::after{background:
+    linear-gradient(180deg,var(--hero-burgundy) 0%,rgba(102,0,26,0) 12%),
+    linear-gradient(90deg,var(--hero-burgundy) 0%,rgba(102,0,26,0) 10%,rgba(102,0,26,0) 90%,var(--hero-burgundy) 100%),
+    linear-gradient(180deg,rgba(102,0,26,0) 72%,rgba(102,0,26,.8) 92%,var(--hero-burgundy) 100%)}
+  .hero-copy{text-align:center;max-width:780px;padding:10px 24px 46px}
+  .hola{font-size:48px}
+  .name{font-size:54px;line-height:1.05;margin:6px 0 14px}
+  .hero-value{font-size:20px;line-height:1.45;max-width:44ch;margin:0 auto}
   .hero-choose{margin:18px 0 14px}
-  .hero .cta-row{justify-content:flex-start}
+  .hero .cta-row{justify-content:center}
   .hero .cta-row .btn{flex:0 1 auto}
 }
 @media(max-width:640px){
@@ -316,7 +316,6 @@ footer strong{color:var(--white)}
   .lead{font-size:1.03rem;margin-top:12px}
   .eyebrow{font-size:2.15rem;margin-bottom:12px}
   .btn{min-height:48px;padding:11px 22px;font-size:.92rem}
-  .hero-media{height:350px}
   .hero-choose{font-size:.78rem;padding:8px 16px}
   .door-grid{gap:18px;margin-top:34px}
   .door{padding:30px 28px}
@@ -344,7 +343,7 @@ footer strong{color:var(--white)}
   .faq-list{margin-top:48px}
 }
 
-/* ---------- Sticky mobile CTA (blanca; emprender en amarillo, botón principal) ---------- */
+/* ---------- Sticky mobile CTA (blanca; clienta borde denim, emprender burgundy) ---------- */
 .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 -10px 30px rgba(87,6,16,.14)}
 .sticky-cta .btn{min-height:58px;padding:10px 10px;font-size:.98rem}
 @media(min-width:760px){.sticky-cta{display:none}}
@@ -376,7 +375,7 @@ footer strong{color:var(--white)}
       <p class="hero-value">Ayudo a mujeres a diversificar sus ingresos <span class="accent-butter">potenciando lo que ya tienen construido</span>, sin empezar de cero ni dejar lo que hacen.</p>
       <p class="hero-choose">Elige tu puerta: ser clienta o emprender conmigo.</p>
       <div class="cta-row">
-        <a class="btn btn-white" href="#clienta">Quiero ser clienta</a>
+        <a class="btn btn-outline" href="#clienta">Quiero ser clienta</a>
         <a class="btn btn-butter" href="#emprender">Quiero emprender</a>
       </div>
     </div>
